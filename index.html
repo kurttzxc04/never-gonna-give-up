@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Countdown Timer</title>
+    <meta name="description" content="Minimalist black-themed countdown timer to 2026 with interactive calendar and task management">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header with Clock -->
+    <header>
+        <div class="logo">
+            <h1>2026 Countdown</h1>
+        </div>
+        <div class="clock-container" id="clockContainer" role="button" tabindex="0" aria-label="Click to open calendar">
+            <div class="clock" id="clock">00:00:00</div>
+            <div class="clock-label">Click for Calendar ▼</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Active Tabs Sidebar -->
+        <aside class="tabs-sidebar" id="tabsSidebar">
+            <div class="tabs-header">
+                <h2>Active Tabs</h2>
+                <button class="add-tab-btn" id="addTabBtn" aria-label="Add new tab">+</button>
+            </div>
+            <div class="tabs-list" id="tabsList">
+                <!-- Tabs will be dynamically inserted here -->
+            </div>
+        </aside>
+
+        <!-- Center Content -->
+        <div class="center-content">
+            <!-- Countdown Timer -->
+            <section class="countdown-section">
+                <h2 class="countdown-label">Time Until 2026 Ends</h2>
+                <div class="countdown-timer" id="countdownTimer">
+                    <div class="countdown-display">
+                        <span class="countdown-value" id="daysValue">000</span>
+                        <span class="countdown-unit">Days</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-display">
+                        <span class="countdown-value" id="hoursValue">00</span>
+                        <span class="countdown-unit">Hours</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-display">
+                        <span class="countdown-value" id="minutesValue">00</span>
+                        <span class="countdown-unit">Minutes</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-display">
+                        <span class="countdown-value" id="secondsValue">00</span>
+                        <span class="countdown-unit">Seconds</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- YouTube Video -->
+            <section class="video-section">
+                <div class="video-container">
+                    <div id="youtubePlayer"></div>
+                </div>
+                <p class="video-caption">Never Gonna Give You Up - Rick Astley</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- Calendar Modal -->
+    <div class="modal-overlay" id="calendarModal" role="dialog" aria-modal="true" aria-labelledby="calendarTitle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="calendarTitle">Calendar & Tasks</h2>
+                <button class="modal-close" id="closeModal" aria-label="Close calendar">&times;</button>
+            </div>
+            
+            <div class="calendar-navigation">
+                <button class="nav-btn" id="prevMonth" aria-label="Previous month">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/>
+                    </svg>
+                </button>
+                <div class="current-month" id="currentMonth">January 2026</div>
+                <button class="nav-btn" id="nextMonth" aria-label="Next month">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid">
+                <!-- Days of week header -->
+                <div class="calendar-day-header">S</div>
+                <div class="calendar-day-header">M</div>
+                <div class="calendar-day-header">T</div>
+                <div class="calendar-day-header">W</div>
+                <div class="calendar-day-header">T</div>
+                <div class="calendar-day-header">F</div>
+                <div class="calendar-day-header">S</div>
+                <!-- Date cells will be inserted here -->
+            </div>
+
+            <div class="task-panel" id="taskPanel">
+                <div class="task-header">
+                    <h3 id="taskDateHeader">Select a date</h3>
+                </div>
+                <div class="task-input-container">
+                    <input type="text" id="taskInput" placeholder="Add a new task..." aria-label="New task input">
+                    <button id="addTaskBtn" aria-label="Add task">Add</button>
+                </div>
+                <div class="task-list" id="taskList">
+                    <!-- Tasks will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
